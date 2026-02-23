@@ -7,6 +7,11 @@
 #define OBJECT_AND_CLASSES2_BANKACCOUNT_H
 #include <iostream>
 
+struct Transaction {
+    std::string type;
+    double amount;
+};
+
 class BankAccount {
 public:
     //Default constructor
@@ -50,11 +55,14 @@ public:
         // Default for generic accounts or checking accounts
         std::cout << "Interest is not applicable for this account type." << std::endl;
     }
+    //Transaction History
+    void printHistory() const;
 protected:
     double balance;
 private:
     std::string accountNumber;
     std::string accountHolderName;
+    std::vector<Transaction> transactionHistory;
 };
 
 

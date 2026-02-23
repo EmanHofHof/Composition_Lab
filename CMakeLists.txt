@@ -10,5 +10,4 @@ add_executable(Composition_Lab1 main.cpp
         CheckingAccount.h
         SavingsAccount.cpp
         SavingsAccount.h
-        Transaction.cpp
-        Transaction.h)
+)

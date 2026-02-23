@@ -190,9 +190,23 @@ int main() {
                     break;
                 }
                 case 7: {
+                    std::string SearchID;
+                    std::cout << "Enter Account ID to Show History: ";
+                    std::cin >> SearchID;
+                    int index = FindAccountbyID(accounts, SearchID);
+                    //Print history for account with found ID
+                    if (index != -1) {
+                        accounts.at(index)->printHistory();
+                    }
+                    else {
+                        std::cout << "Account Not Found" << std::endl;
+                    }
+                    break;
+                }
+                case 8: {
                     std::cout << "Thank You For Trying My Program" << std::endl;
                 }
             }
-        }while (choice != 7);
+        }while (choice != 8);
         return 0;
     }

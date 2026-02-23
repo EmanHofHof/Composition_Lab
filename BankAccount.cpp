@@ -6,7 +6,8 @@
 #include "BankAccount.h"
 #include "CheckingAccount.h"
 #include "SavingsAccount.h"
-//Copy Constuctor
+
+//Copy Constructor
 BankAccount::BankAccount(const BankAccount& other) {
     this->accountNumber = other.accountNumber;
     this->accountHolderName = other.accountHolderName;
@@ -27,6 +28,7 @@ BankAccount& BankAccount::operator+=(double amount) {
     this->balance += amount;
     std::cout << "---Deposit Successful---" << std::endl;
     std::cout << "Balance: $" << balance << std::endl;
+    transactionHistory.push_back({"Deposit", amount});
     return *this;
 }
 //New withdrawal function
@@ -34,6 +36,7 @@ BankAccount& BankAccount::operator-=(double amount) {
     this->balance -= amount;
     std::cout << "---Withdrawal Successful---" << std::endl;
     std::cout << "Balance: $" << balance << std::endl;
+    transactionHistory.push_back({"Withdrawal", amount});
     return *this;
 }
 //return true if account1 = account2 (ID)
@@ -125,11 +128,12 @@ int BankAccount::PrintDisplay() {
     std::cout << "4. Display all Accounts" <<std::endl;
     std::cout << "5. Compare Accounts" <<std::endl;
     std::cout << "6. Apply Interest to Savings Account" <<std::endl;
-    std::cout << "7. Exit Program" <<std::endl;
-    std::cout << "Enter choice (1-6): ";
+    std::cout << "7. Show Transaction History" <<std::endl;
+    std::cout << "8. Exit Program" <<std::endl;
+    std::cout << "Enter choice (1-8): ";
     std::cin >> MenuChoice;
-    while (MenuChoice < 1 || MenuChoice > 7) {
-        std::cout << "Invalid Choice, Try again (1-7): " << std::endl;
+    while (MenuChoice < 1 || MenuChoice > 8) {
+        std::cout << "Invalid Choice, Try again (1-8): " << std::endl;
         std::cin >> MenuChoice;
     }
     return MenuChoice;
@@ -147,4 +151,18 @@ int BankAccount::ComparisonDisplay() {
         std::cin >> MenuChoice;
     }
     return MenuChoice;
+}
+void BankAccount::printHistory() const {
+    if (transactionHistory.empty()) {
+        std::cout << "Empty History" << std::endl;
+        return;
+    }
+    std::cout << "Transaction History" << std::endl;
+    std::cout << "--------------------" << std::endl;
+    //Iterates through transaction History vector
+    for (int in = 0; in < transactionHistory.size(); ++in) {
+        std::cout << "Transaction: " << transactionHistory.at(in).type << std::endl;
+        std::cout << "Amount: " << transactionHistory.at(in).amount << std::endl;
+        std::cout << "--------------------" << std::endl;
+    }
 }
